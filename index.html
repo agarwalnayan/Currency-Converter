@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert between 160+ currencies using live exchange rates.">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app-header">
+            <div>
+                <h1>Currency Converter</h1>
+                <p class="subtitle">Live exchange rates for 160+ currencies</p>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
+        </header>
+
+        <form id="converter" class="card" novalidate>
+            <label class="field-label" for="amount">Amount</label>
+            <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="any" value="1" autocomplete="off" placeholder="Enter amount">
+
+            <div class="currency-row">
+                <div class="currency-field">
+                    <label class="field-label" for="from">From</label>
+                    <select id="from" name="from"></select>
+                </div>
+                <button id="swap" class="swap" type="button" aria-label="Swap currencies" title="Swap currencies">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 7h13M17 7l-3-3M17 7l-3 3M20 17H7M7 17l3-3M7 17l3 3"/>
+                    </svg>
+                </button>
+                <div class="currency-field">
+                    <label class="field-label" for="to">To</label>
+                    <select id="to" name="to"></select>
+                </div>
+            </div>
+
+            <div class="quick-amounts" role="group" aria-label="Quick amounts">
+                <button type="button" class="chip" data-amount="10">10</button>
+                <button type="button" class="chip" data-amount="100">100</button>
+                <button type="button" class="chip" data-amount="500">500</button>
+                <button type="button" class="chip" data-amount="1000">1000</button>
+            </div>
+
+            <div class="result" id="result" aria-live="polite">
+                <p class="result-label">Converted amount</p>
+                <p class="result-amount" id="result-amount">—</p>
+                <p class="result-rate" id="result-rate"></p>
+                <p class="result-updated" id="result-updated"></p>
+            </div>
+
+            <p class="status" id="status" role="alert" hidden></p>
+        </form>
+
+        <p class="footnote">Rates provided by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> · Updated daily</p>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
